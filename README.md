@@ -1,21 +1,30 @@
-# Sowmya Shree — Executive Profile, Travel Atlas & DIY Arts (Next.js App Router)
+# Sowmya Shree — Portfolio & Travel Atlas
 
-Updated Next.js 14 (App Router + TypeScript + Tailwind CSS) application featuring:
+An interactive portfolio bringing together Sowmya’s global mobility career, travel history, creative interests, and contact details. Visitors enter through a password screen before viewing the site.
 
-1. **Navigation & Theme Toggle (`src/components/Navbar.tsx`)** — Light & Dark mode switcher (`localStorage` persisted) with routes for **Home**, **My Travel History**, **DIY Arts**, and **Contact**.
-2. **Home (`/`)** — LinkedIn executive profile with profile photo frame (and instant local upload support), tagline (`Global mobility leader | Avid traveller ✈️ 🌍 ❄️ 🏔️ 🧭`), career timeline, and a dedicated paragraph highlighting your passion for travel and DIY crafts.
-3. **My Travel History (`/travel-history`)** — Interactive *Desktodiscovery’s Travel Atlas (2013–2026)* updated with **Singapore** (`🇸🇬`, Southeast Asia) replacing Spain, plus all 34 countries, 95+ cities, yearly footprint chart, regional filter pills, Country Cards & Chronological Timeline views, and 3-slot couple photo memory uploader.
-4. **DIY Arts (`/diy-arts`)** — Dedicated Coming Soon studio page showcasing upcoming home décor, travel keepsakes, and handmade crafts.
-5. **Contact (`/contact`)** — Placeholder contact page and inquiry form.
+## Explore the site
 
-## Updating Your Local Workspace (`~/Downloads/desktodiscovery`)
+- **Home** — A professional introduction, career summary, work experience, education, certifications, and areas of expertise.
+- **Travel History** — Desktodiscovery’s travel atlas, covering trips from **2013 to 2026** across **34 countries** and more than **95 cities and regions**. Browse country cards or a chronological timeline, filter trips by year and region, and add personal photos to travel entries. The atlas can also export and import its album data.
+- **DIY Arts** — A preview of the planned studio for handmade décor, travel keepsakes, and creative projects.
+- **Contact** — Direct email and LinkedIn details, along with an inquiry form preview.
 
-Extract this archive and copy its contents into `~/Downloads/desktodiscovery` (or replace the folder directly):
+The navigation includes a light and dark appearance setting. Your chosen theme is saved in the browser.
+
+## Run locally
+
+From the project folder, install the dependencies and start the local site:
 
 ```bash
-unzip -o sowmya-nextjs-portfolio-v2.zip
-cp -R sowmya-nextjs-portfolio/* ~/Downloads/desktodiscovery/
-cd ~/Downloads/desktodiscovery
 npm install
 npm run dev
 ```
+
+Open the local address printed in the terminal. The site asks for its access password before showing portfolio pages.
+
+## Project structure
+
+- `src/app/` contains the home, travel, DIY Arts, and contact pages.
+- `src/components/` contains the shared navigation and interactive travel atlas.
+- `src/data/` contains profile and travel information.
+- `public/` contains images and other static assets used by the site.
