@@ -476,7 +476,7 @@ export default function TravelAtlas() {
       <section className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Yearly Chart */}
         <div className="rounded-2xl border border-atlas-border bg-atlas-card p-5 shadow-lg lg:col-span-7">
-          <div className="mb-4 flex items-center justify-between gap-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-atlas-ink">
                 Yearly Footprint (Trip Entries Logged)
@@ -496,7 +496,7 @@ export default function TravelAtlas() {
             )}
           </div>
 
-          <div className="flex h-48 items-end justify-between gap-2 border-b border-atlas-border pt-6">
+          <div className="flex h-48 min-w-0 items-end justify-between gap-0.5 border-b border-atlas-border pt-6 sm:gap-2">
             {ALL_YEARS.map((y) => {
               const count = entryCounts[y] || 0;
               const heightPct = Math.max(8, Math.round((count / maxYearCount) * 100));
@@ -506,10 +506,10 @@ export default function TravelAtlas() {
                   key={y}
                   type="button"
                   onClick={() => setSelectedYear(isActive ? null : y)}
-                  className="flex h-full flex-1 flex-col items-center justify-end group"
+                  className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end"
                   title={`${y}: ${count} trip entries`}
                 >
-                  <span className="mb-1 text-xs font-bold text-atlas-muted">
+                  <span className="mb-1 text-[9px] font-bold text-atlas-muted sm:text-xs">
                     {count}
                   </span>
                   <div
@@ -521,7 +521,7 @@ export default function TravelAtlas() {
                     style={{ height: `${heightPct}%` }}
                   />
                   <span
-                    className={`mt-2 text-xs font-semibold ${
+                    className={`mt-2 text-[9px] font-semibold sm:text-xs ${
                       isActive ? "text-emerald-500 font-bold" : "text-atlas-muted"
                     }`}
                   >
@@ -572,7 +572,7 @@ export default function TravelAtlas() {
                       : "border-transparent hover:border-atlas-borderStrong hover:bg-atlas-elevated/60"
                   }`}
                 >
-                  <div className="mb-1.5 flex justify-between text-xs font-semibold">
+                  <div className="mb-1.5 flex flex-wrap justify-between gap-x-2 text-xs font-semibold">
                     <span className="text-atlas-ink">{reg}</span>
                     <span style={{ color }}>
                       {count} countries ({pct}%)
@@ -618,7 +618,7 @@ export default function TravelAtlas() {
 
       {/* Search & Filter Toolbar */}
       <section className="mb-5 flex flex-wrap items-center justify-between gap-3.5 rounded-2xl border border-atlas-border bg-atlas-card p-4">
-        <div className="relative flex-1 min-w-[240px] max-w-sm">
+        <div className="relative min-w-0 w-full max-w-sm flex-1 sm:min-w-[240px]">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-atlas-muted">
             🔍
           </span>
@@ -718,15 +718,15 @@ export default function TravelAtlas() {
                 <article
                   key={item.id}
                   id={`card-${item.id}`}
-                  className={`flex flex-col justify-between rounded-2xl border bg-atlas-card p-5 shadow-lg transition-all ${
+                  className={`flex min-w-0 flex-col justify-between rounded-2xl border bg-atlas-card p-5 shadow-lg transition-all ${
                     highlightedCountryId === item.id
                       ? "border-sky-400 ring-2 ring-sky-400/40"
                       : "border-atlas-border"
                   }`}
                 >
                   <div>
-                    <div className="mb-3 flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
+                    <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <span className="text-2xl leading-none">{item.flag}</span>
                         <div>
                           <h3 className="text-base font-bold text-atlas-ink">
@@ -737,8 +737,8 @@ export default function TravelAtlas() {
                           </div>
                         </div>
                       </div>
-                      <div className="flex flex-col items-end gap-1">
-                        <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-600 dark:text-sky-400">
+                      <div className="ml-auto flex max-w-full flex-col items-end gap-1">
+                        <span className="max-w-full whitespace-normal rounded-full bg-sky-500/15 px-2.5 py-0.5 text-right text-[11px] font-bold text-sky-600 dark:text-sky-400">
                           {item.summaryDate}
                         </span>
                         {isMulti && (
@@ -978,7 +978,7 @@ export default function TravelAtlas() {
 
                           <div className="space-y-2">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div className="flex items-center gap-2">
+                              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                                 <span className="text-lg">{e.flag}</span>
                                 <span className="font-bold text-atlas-ink">
                                   {e.country}

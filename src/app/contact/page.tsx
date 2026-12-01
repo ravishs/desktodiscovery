@@ -52,7 +52,7 @@ export default function ContactPage() {
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
               <div>
                 <div className="font-semibold text-atlas-ink">Email</div>
-                <a href="mailto:hello@desktodiscovery.com" className="text-xs text-atlas-muted hover:text-sky-500">
+                <a href="mailto:hello@desktodiscovery.com" className="max-w-full break-all text-xs text-atlas-muted hover:text-sky-500 sm:break-normal">
                   hello@desktodiscovery.com
                 </a>
               </div>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                   href="https://in.linkedin.com/in/sowmyasowm"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs text-atlas-muted hover:text-sky-500"
+                  className="max-w-full break-all text-xs text-atlas-muted hover:text-sky-500 sm:break-normal"
                 >
                   linkedin.com/in/sowmyasowm
                 </a>

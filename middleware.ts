@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { COOKIE_NAME, hasValidAccessToken } from "@/lib/access";
 
 export async function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === "/access" || request.nextUrl.pathname === "/api/access") {
+  if (
+    request.nextUrl.pathname === "/access" ||
+    request.nextUrl.pathname === "/api/access" ||
+    request.nextUrl.pathname === "/sowmya.jpeg"
+  ) {
     return NextResponse.next();
   }
 
