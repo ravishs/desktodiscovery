@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --atlas-base: #f8fafc;
+  --atlas-surface: #f1f5f9;
+  --atlas-card: #ffffff;
+  --atlas-hover: #f1f5f9;
+  --atlas-elevated: #e2e8f0;
+  --atlas-border: #e2e8f0;
+  --atlas-border-strong: #cbd5e1;
+  --atlas-ink: #0f172a;
+  --atlas-muted: #475569;
+}
+
+.dark {
+  color-scheme: dark;
+  --atlas-base: #090d16;
+  --atlas-surface: #111827;
+  --atlas-card: #161f33;
+  --atlas-hover: #1c2740;
+  --atlas-elevated: #1f2b47;
+  --atlas-border: #26334d;
+  --atlas-border-strong: #37496b;
+  --atlas-ink: #f3f6fc;
+  --atlas-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--atlas-base);
+  color: var(--atlas-ink);
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark body {
+  background: radial-gradient(circle at 15% 0%, #111a2e 0%, #090d16 55%);
+}
