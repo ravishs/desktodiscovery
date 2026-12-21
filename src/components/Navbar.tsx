@@ -8,7 +8,7 @@ import {
   User,
   Mail,
   Palette,
-  House,
+  Armchair,
   Sun,
   Moon,
   Menu,
@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Home", icon: User },
   { href: "/travel-history", label: "My Travel History", icon: Compass },
   { href: "/diy-arts", label: "DIY Arts", icon: Palette },
-  { href: "/interior-design", label: "Interior Design", icon: House },
+  { href: "/interior-design", label: "Interior Design", icon: Armchair },
   { href: "/contact", label: "Contact", icon: Mail },
 ];
 
