@@ -2,6 +2,7 @@ export interface TripEntry {
   id: string;
   date: string;
   year: number | null;
+  years?: number[];
   sortKey: string;
   scope: "intl" | "dom" | "hist";
   cities: string[];
@@ -606,6 +607,7 @@ export const TRAVEL_DATA: CountryTravel[] = [
         id: "kh-2023-12",
         date: "Dec 2023 – Jan 2024",
         year: 2024,
+        years: [2023, 2024],
         sortKey: "2024-01-02",
         scope: "intl",
         cities: ["Siem Reap (Krong Siem Reap)"],
@@ -624,6 +626,7 @@ export const TRAVEL_DATA: CountryTravel[] = [
         id: "vn-2023-12",
         date: "Dec 2023 – Jan 2024",
         year: 2024,
+        years: [2023, 2024],
         sortKey: "2024-01-05",
         scope: "intl",
         cities: ["Hanoi", "Ho Chi Minh City", "Cù lao Thới Sơn"],

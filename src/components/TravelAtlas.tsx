@@ -22,6 +22,7 @@ const ALL_YEARS = [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2
 const JUMP_KEYS: (number | "EARLIER")[] = [
   2026, 2025, 2024, 2023, 2022, 2019, 2018, 2017, 2016, 2015, 2014, 2013, "EARLIER",
 ];
+const HIDDEN_TIMELINE_STORAGE_KEY = "atlasHiddenTimelineIdsV2";
 
 export default function TravelAtlas() {
   const [travelData, setTravelData] = useState<CountryTravel[]>([]);
@@ -65,7 +66,7 @@ export default function TravelAtlas() {
       .catch(() => {});
 
     try {
-      const savedHidden = window.localStorage.getItem("atlasHiddenTimelineIds");
+      const savedHidden = window.localStorage.getItem(HIDDEN_TIMELINE_STORAGE_KEY);
       if (savedHidden) setHiddenTimelineIds(JSON.parse(savedHidden) || []);
       const savedPhotos = window.localStorage.getItem("atlasCouplePhotosV8");
       if (savedPhotos) setCouplePhotos(JSON.parse(savedPhotos) || {});
@@ -92,7 +93,7 @@ export default function TravelAtlas() {
   const persistHidden = (next: string[]) => {
     setHiddenTimelineIds(next);
     try {
-      window.localStorage.setItem("atlasHiddenTimelineIds", JSON.stringify(next));
+      window.localStorage.setItem(HIDDEN_TIMELINE_STORAGE_KEY, JSON.stringify(next));
     } catch {}
   };
 
@@ -176,23 +177,30 @@ export default function TravelAtlas() {
     filteredData.forEach((item) => {
       item.trips.forEach((trip) => {
         if (hiddenTimelineIds.includes(trip.id) && !customizeTimelineMode) return;
-        if (selectedYear && trip.year !== selectedYear) return;
+        const tripYears: (number | null)[] =
+          trip.years?.length ? trip.years : [trip.year];
+        if (selectedYear && !tripYears.includes(selectedYear)) return;
         if (q) {
           const hay = `${item.country} ${item.region} ${trip.date} ${trip.cities.join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return;
         }
-        entries.push({
-          tripId: trip.id,
-          countryId: item.id,
-          country: item.country,
-          flag: item.flag,
-          region: item.region,
-          date: trip.date,
-          year: trip.year,
-          sortKey: trip.sortKey || "0000-00",
-          scope: trip.scope || "intl",
-          cities: trip.cities,
-          isHidden: hiddenTimelineIds.includes(trip.id),
+        tripYears.forEach((year) => {
+          entries.push({
+            tripId: trip.id,
+            countryId: item.id,
+            country: item.country,
+            flag: item.flag,
+            region: item.region,
+            date: trip.date,
+            year,
+            sortKey:
+              year !== null && trip.year !== null && year < trip.year
+                ? `${year}-12-31`
+                : trip.sortKey || "0000-00",
+            scope: trip.scope || "intl",
+            cities: trip.cities,
+            isHidden: hiddenTimelineIds.includes(trip.id),
+          });
         });
       });
     });
