@@ -987,7 +987,7 @@ export default function TravelAtlas() {
                             }`}
                           />
 
-                          <div className="flex flex-col gap-1.5">
+                          <div className="flex flex-col gap-1.5 md:items-center md:justify-center">
                             <span
                               className={`w-fit rounded px-2 py-0.5 text-[11px] font-bold ${scopeClass}`}
                             >
