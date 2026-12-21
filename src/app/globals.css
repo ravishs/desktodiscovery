@@ -31,14 +31,14 @@
 html {
   scroll-behavior: smooth;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--atlas-base);
   color: var(--atlas-ink);
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
