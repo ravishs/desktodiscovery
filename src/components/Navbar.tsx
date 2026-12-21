@@ -14,19 +14,35 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const applySystemTheme = () => {
+      try {
+        const saved = window.localStorage.getItem("atlas-theme");
+        if (saved === "light" || saved === "dark") return;
+      } catch {}
+      setTheme(systemTheme.matches ? "dark" : "light");
+      document.documentElement.classList.toggle("dark", systemTheme.matches);
+    };
+
     try {
       const saved = window.localStorage.getItem("atlas-theme");
       if (saved === "light" || saved === "dark") {
         setTheme(saved);
         document.documentElement.classList.toggle("dark", saved === "dark");
       } else {
-        document.documentElement.classList.add("dark");
+        window.localStorage.removeItem("atlas-theme");
+        applySystemTheme();
       }
-    } catch {}
+    } catch {
+      applySystemTheme();
+    }
+
+    systemTheme.addEventListener("change", applySystemTheme);
+    return () => systemTheme.removeEventListener("change", applySystemTheme);
   }, []);
 
   const toggleTheme = () => {

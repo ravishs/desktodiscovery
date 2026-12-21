@@ -49,7 +49,24 @@ export default async function RootLayout({
   );
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const savedTheme = localStorage.getItem("atlas-theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle(
+                  "dark",
+                  savedTheme === "dark" ||
+                    (savedTheme !== "light" && prefersDark)
+                );
+              } catch {}
+            `,
+          }}
+        />
+      </head>
       <body className="font-sans antialiased">
         {isAuthorized ? (
           <>
