@@ -1053,12 +1053,12 @@ export default function TravelAtlas() {
         </section>
       )}
 
-      {/* Complete Master Index Table */}
+      {/* Countries, Dates & Places Visited */}
       <section className="rounded-2xl border border-atlas-border bg-atlas-card p-6 shadow-lg">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-atlas-ink">
-              Complete Master Index (All {travelData.length} Countries Since 2013)
+              Countries, Dates & Places Visited
             </h2>
             <p className="text-xs text-atlas-muted">
               Comprehensive chronological reference of countries, dates, and cities
