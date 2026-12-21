@@ -17,10 +17,10 @@ From the project folder, install the dependencies and start the local site:
 
 ```bash
 npm install
-npm run dev
+SITE_PASSWORD='choose-a-private-password' npm run dev
 ```
 
-Open the local address printed in the terminal. The site asks for its access password before showing portfolio pages.
+Open the local address printed in the terminal. The site asks for `SITE_PASSWORD` before showing portfolio pages. Set the same environment variable in Vercel for each deployment environment you want protected.
 
 ## Project structure
 
