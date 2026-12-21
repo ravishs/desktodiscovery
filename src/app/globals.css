@@ -30,13 +30,15 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: clip;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--atlas-base);
   color: var(--atlas-ink);
-  overflow-x: clip;
+  width: 100%;
+  overflow-x: hidden;
   min-height: 100vh;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
