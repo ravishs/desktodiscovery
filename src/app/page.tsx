@@ -24,7 +24,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             {/* LinkedIn Profile Picture Frame */}
             <div className="relative group shrink-0 self-start sm:self-center">
-              <div className="h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-2xl border-2 border-sky-400/60 bg-atlas-elevated shadow-lg">
+              <div className="h-[7.25rem] w-[7.25rem] sm:h-[8.5rem] sm:w-[8.5rem] overflow-hidden rounded-2xl border-2 border-sky-400/60 bg-atlas-elevated shadow-lg">
                 <img
                   src="/sowmya.jpeg"
                   alt="Sowmya Shree LinkedIn Profile"
