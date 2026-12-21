@@ -975,7 +975,7 @@ export default function TravelAtlas() {
                       return (
                         <div
                           key={e.tripId}
-                          className={`relative grid grid-cols-1 gap-3 rounded-xl border border-atlas-border bg-atlas-base p-4 md:grid-cols-[190px_1fr] ${
+                          className={`relative grid grid-cols-1 gap-3 rounded-xl border border-atlas-border bg-atlas-base p-4 md:grid-cols-[110px_minmax(0,1fr)_auto] ${
                             e.isHidden ? "border-dashed opacity-50" : ""
                           }`}
                         >
@@ -996,44 +996,14 @@ export default function TravelAtlas() {
                           </div>
 
                           <div className="space-y-2">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                                <span className="text-lg">{e.flag}</span>
-                                <span className="font-bold text-atlas-ink">
-                                  {e.country}
-                                </span>
-                                <span className="text-xs text-atlas-muted">
-                                  • {e.region}
-                                </span>
-                              </div>
-
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => jumpToCountryCard(e.countryId)}
-                                  className="rounded-md border border-atlas-borderStrong px-2.5 py-1 text-xs font-semibold text-atlas-muted hover:border-sky-400 hover:text-sky-500"
-                                >
-                                  View Card →
-                                </button>
-                                {customizeTimelineMode && (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      const next = hiddenTimelineIds.includes(
-                                        e.tripId
-                                      )
-                                        ? hiddenTimelineIds.filter(
-                                            (id) => id !== e.tripId
-                                          )
-                                        : [...hiddenTimelineIds, e.tripId];
-                                      persistHidden(next);
-                                    }}
-                                    className="rounded-md border border-rose-400/40 px-2 py-1 text-xs font-semibold text-rose-500 hover:bg-rose-500/10"
-                                  >
-                                    {e.isHidden ? "Unhide" : "Hide"}
-                                  </button>
-                                )}
-                              </div>
+                            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                              <span className="text-lg">{e.flag}</span>
+                              <span className="font-bold text-atlas-ink">
+                                {e.country}
+                              </span>
+                              <span className="text-xs text-atlas-muted">
+                                • {e.region}
+                              </span>
                             </div>
 
                             <div className="flex flex-wrap gap-1.5">
@@ -1046,6 +1016,34 @@ export default function TravelAtlas() {
                                 </span>
                               ))}
                             </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                            <button
+                              type="button"
+                              onClick={() => jumpToCountryCard(e.countryId)}
+                              className="rounded-md border border-atlas-borderStrong px-2.5 py-1 text-xs font-semibold text-atlas-muted hover:border-sky-400 hover:text-sky-500"
+                            >
+                              View Card →
+                            </button>
+                            {customizeTimelineMode && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const next = hiddenTimelineIds.includes(
+                                    e.tripId
+                                  )
+                                    ? hiddenTimelineIds.filter(
+                                        (id) => id !== e.tripId
+                                      )
+                                    : [...hiddenTimelineIds, e.tripId];
+                                  persistHidden(next);
+                                }}
+                                className="rounded-md border border-rose-400/40 px-2 py-1 text-xs font-semibold text-rose-500 hover:bg-rose-500/10"
+                              >
+                                {e.isHidden ? "Unhide" : "Hide"}
+                              </button>
+                            )}
                           </div>
                         </div>
                       );
