@@ -714,9 +714,9 @@ export default function TravelAtlas() {
 
       {/* VIEW 1: COUNTRY CARDS */}
       {viewMode === "cards" && (
-        <main className="mb-9 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <main className="mb-9 columns-1 gap-4 sm:columns-2 xl:columns-3">
           {filteredData.length === 0 ? (
-            <div className="col-span-full rounded-2xl border border-atlas-border bg-atlas-card p-10 text-center text-sm text-atlas-muted">
+            <div className="rounded-2xl border border-atlas-border bg-atlas-card p-10 text-center text-sm text-atlas-muted">
               No destinations match the active filter.
             </div>
           ) : (
@@ -732,7 +732,7 @@ export default function TravelAtlas() {
                 <article
                   key={item.id}
                   id={`card-${item.id}`}
-                  className={`flex min-w-0 flex-col justify-between rounded-2xl border bg-atlas-card p-5 shadow-lg transition-all ${
+                  className={`mb-4 flex w-full min-w-0 break-inside-avoid flex-col rounded-2xl border bg-atlas-card p-5 shadow-lg transition-all ${
                     highlightedCountryId === item.id
                       ? "border-sky-400 ring-2 ring-sky-400/40"
                       : "border-atlas-border"
