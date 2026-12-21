@@ -1,11 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import {
-  TRAVEL_DATA,
-  BIRTHDAY_RECOMMENDATIONS,
-  CountryTravel,
-} from "@/data/travelData";
+import type { BirthdayRecommendation, CountryTravel } from "@/data/travelData";
 
 interface PhotoSlot {
   dataUrl: string;
@@ -28,6 +24,8 @@ const JUMP_KEYS: (number | "EARLIER")[] = [
 ];
 
 export default function TravelAtlas() {
+  const [travelData, setTravelData] = useState<CountryTravel[]>([]);
+  const [birthdayRecommendations, setBirthdayRecommendations] = useState<BirthdayRecommendation[]>([]);
   const [search, setSearch] = useState("");
   const [quickFilter, setQuickFilter] = useState<"all" | "multi" | "photos" | "2026">("all");
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
@@ -53,12 +51,28 @@ export default function TravelAtlas() {
   const slotFileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    fetch("/api/travel-data", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Unable to load private travel data");
+        return response.json();
+      })
+      .then((data: { countries: CountryTravel[]; recommendations: BirthdayRecommendation[] }) => {
+        if (cancelled) return;
+        setTravelData(data.countries);
+        setBirthdayRecommendations(data.recommendations);
+      })
+      .catch(() => {});
+
     try {
       const savedHidden = window.localStorage.getItem("atlasHiddenTimelineIds");
       if (savedHidden) setHiddenTimelineIds(JSON.parse(savedHidden) || []);
       const savedPhotos = window.localStorage.getItem("atlasCouplePhotosV8");
       if (savedPhotos) setCouplePhotos(JSON.parse(savedPhotos) || {});
     } catch {}
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const showToast = (msg: string) => {
@@ -89,37 +103,37 @@ export default function TravelAtlas() {
   const { countriesWithPhotos, totalPhotos } = useMemo(() => {
     let cCount = 0;
     let pCount = 0;
-    TRAVEL_DATA.forEach((c) => {
+    travelData.forEach((c) => {
       const slots = couplePhotos[c.id] || [null, null, null];
       const count = slots.filter(Boolean).length;
       if (count > 0) cCount++;
       pCount += count;
     });
     return { countriesWithPhotos: cCount, totalPhotos: pCount };
-  }, [couplePhotos]);
+  }, [couplePhotos, travelData]);
 
   const { entryCounts, maxYearCount } = useMemo(() => {
     const counts: Record<number, number> = {};
     ALL_YEARS.forEach((y) => (counts[y] = 0));
-    TRAVEL_DATA.forEach((c) => {
+    travelData.forEach((c) => {
       c.trips.forEach((t) => {
         if (t.year && counts[t.year] !== undefined) counts[t.year]++;
       });
     });
     const max = Math.max(...Object.values(counts), 1);
     return { entryCounts: counts, maxYearCount: max };
-  }, []);
+  }, [travelData]);
 
   const sortedRegions = useMemo(() => {
     const map: Record<string, number> = {};
-    TRAVEL_DATA.forEach((c) => {
+    travelData.forEach((c) => {
       map[c.region] = (map[c.region] || 0) + 1;
     });
     return Object.entries(map).sort((a, b) => b[1] - a[1]);
-  }, []);
+  }, [travelData]);
 
   const filteredData = useMemo(() => {
-    return TRAVEL_DATA.filter((item) => {
+    return travelData.filter((item) => {
       if (selectedYear && !item.years.includes(selectedYear)) return false;
       if (selectedRegion && item.region !== selectedRegion) return false;
       if (quickFilter === "multi" && item.trips.length < 2) return false;
@@ -141,7 +155,7 @@ export default function TravelAtlas() {
       }
       return true;
     });
-  }, [search, quickFilter, selectedYear, selectedRegion, couplePhotos]);
+  }, [search, quickFilter, selectedYear, selectedRegion, couplePhotos, travelData]);
 
   const { orderedTimelineKeys, timelineByBucket } = useMemo(() => {
     const q = search.toLowerCase().trim();
@@ -306,10 +320,10 @@ export default function TravelAtlas() {
   const buildPlainTextSummary = () => {
     const lines = [
       "DESKTODISCOVERY'S TRAVEL ATLAS (2013–2026)",
-      `Total Countries: ${TRAVEL_DATA.length} | Cities & Regions: 95+`,
+      `Total Countries: ${travelData.length} | Cities & Regions: 95+`,
       "",
     ];
-    TRAVEL_DATA.forEach((item, i) => {
+    travelData.forEach((item, i) => {
       lines.push(`${i + 1}. ${item.flag} ${item.country} (${item.region})`);
       item.trips.forEach((t) => lines.push(`   - ${t.date}: ${t.cities.join(", ")}`));
     });
@@ -357,7 +371,7 @@ export default function TravelAtlas() {
   if (search.trim()) activeFiltersList.push(`Search: "${search.trim()}"`);
 
   const lightboxCountry = lightbox
-    ? TRAVEL_DATA.find((c) => c.id === lightbox.countryId)
+    ? travelData.find((c) => c.id === lightbox.countryId)
     : null;
   const lightboxPhoto =
     lightbox && lightboxCountry
@@ -417,7 +431,7 @@ export default function TravelAtlas() {
             <span>🌐</span>
           </div>
           <div className="my-1.5 text-3xl font-extrabold tracking-tight text-atlas-ink">
-            {TRAVEL_DATA.length}
+            {travelData.length}
           </div>
           <div className="text-xs text-atlas-muted">
             16 Europe • 18 Asia, Middle East &amp; Caucasus
@@ -456,16 +470,16 @@ export default function TravelAtlas() {
             <span>💑</span>
           </div>
           <div className="my-1.5 text-3xl font-extrabold tracking-tight text-atlas-ink">
-            {countriesWithPhotos} / {TRAVEL_DATA.length}
+            {countriesWithPhotos} / {travelData.length}
           </div>
           <div className="text-xs text-atlas-muted">
-            {totalPhotos} / {TRAVEL_DATA.length * 3} couple memories attached
+            {totalPhotos} / {travelData.length * 3} couple memories attached
           </div>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-atlas-base">
             <div
               className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all"
               style={{
-                width: `${Math.round((totalPhotos / (TRAVEL_DATA.length * 3)) * 100)}%`,
+                width: `${Math.round((totalPhotos / (travelData.length * 3)) * 100)}%`,
               }}
             />
           </div>
@@ -557,10 +571,10 @@ export default function TravelAtlas() {
 
           <div className="space-y-2.5">
             {sortedRegions.map(([reg, count]) => {
-              const pct = Math.round((count / TRAVEL_DATA.length) * 100);
+              const pct = Math.round((count / travelData.length) * 100);
               const color = REGION_COLORS[reg] || "#38bdf8";
               const isActive = selectedRegion === reg;
-              const regCountries = TRAVEL_DATA.filter((c) => c.region === reg);
+              const regCountries = travelData.filter((c) => c.region === reg);
 
               return (
                 <div
@@ -634,7 +648,7 @@ export default function TravelAtlas() {
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
-              { id: "all", label: `All (${TRAVEL_DATA.length})` },
+              { id: "all", label: `All (${travelData.length})` },
               { id: "multi", label: "Multi-Trip Hubs (6)" },
               { id: "photos", label: "Has Couple Photos" },
               { id: "2026", label: "2026 Trips" },
@@ -685,7 +699,7 @@ export default function TravelAtlas() {
       {activeFiltersList.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-400 bg-sky-500/15 px-4 py-2.5 text-xs sm:text-sm text-atlas-ink">
           <span>
-            Showing {filteredData.length} of {TRAVEL_DATA.length} countries (
+            Showing {filteredData.length} of {travelData.length} countries (
             {activeFiltersList.join(" • ")})
           </span>
           <button
@@ -1044,7 +1058,7 @@ export default function TravelAtlas() {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-atlas-ink">
-              Complete Master Index (All {TRAVEL_DATA.length} Countries Since 2013)
+              Complete Master Index (All {travelData.length} Countries Since 2013)
             </h2>
             <p className="text-xs text-atlas-muted">
               Comprehensive chronological reference of countries, dates, and cities
@@ -1071,7 +1085,7 @@ export default function TravelAtlas() {
               </tr>
             </thead>
             <tbody>
-              {TRAVEL_DATA.map((item, idx) => {
+              {travelData.map((item, idx) => {
                 const dates = item.trips.map((t) => t.date).join(" • ");
                 const cities = Array.from(
                   new Set(item.trips.flatMap((t) => t.cities))
@@ -1118,7 +1132,7 @@ export default function TravelAtlas() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {BIRTHDAY_RECOMMENDATIONS.map((rec) => (
+          {birthdayRecommendations.map((rec) => (
             <article
               key={rec.destination}
               className="flex flex-col justify-between gap-3.5 rounded-xl border border-atlas-border bg-atlas-base p-4 hover:border-sky-400"

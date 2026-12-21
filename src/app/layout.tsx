@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import AccessPage from "@/app/access/page";
 import { COOKIE_NAME, hasValidAccessToken } from "@/lib/access";
 
-const inter = Inter({ subsets: ["latin"] });
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://desktodiscovery.com";
 
 export const metadata: Metadata = {
@@ -45,14 +43,14 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const isAuthorized = await hasValidAccessToken(
     cookieStore.get(COOKIE_NAME)?.value,
   );
 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>
+      <body className="font-sans antialiased">
         {isAuthorized ? (
           <>
             <Navbar />
