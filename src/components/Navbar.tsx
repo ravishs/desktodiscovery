@@ -3,12 +3,23 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, User, Mail, Palette, Sun, Moon, Menu, X } from "lucide-react";
+import {
+  Compass,
+  User,
+  Mail,
+  Palette,
+  House,
+  Sun,
+  Moon,
+  Menu,
+  X,
+} from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: User },
   { href: "/travel-history", label: "My Travel History", icon: Compass },
   { href: "/diy-arts", label: "DIY Arts", icon: Palette },
+  { href: "/interior-design", label: "Interior Design", icon: House },
   { href: "/contact", label: "Contact", icon: Mail },
 ];
 
