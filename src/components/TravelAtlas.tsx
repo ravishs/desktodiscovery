@@ -988,9 +988,6 @@ export default function TravelAtlas() {
                           />
 
                           <div className="flex flex-col gap-1.5">
-                            <div className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                              {e.date}
-                            </div>
                             <span
                               className={`w-fit rounded px-2 py-0.5 text-[11px] font-bold ${scopeClass}`}
                             >
